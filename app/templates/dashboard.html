@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+  <h2>Market Dashboard</h2>
+
+  <div class="controls">
+    <label for="symbolSelect">Selecione um ativo:</label>
+    <select id="symbolSelect">
+      <option value="">Escolha...</option>
+      <optgroup label="Ações">
+        <option value="AAPL">AAPL (Apple)</option>
+        <option value="AMZN">AMZN (Amazon)</option>
+        <option value="MSFT">MSFT (Microsoft)</option>
+        <option value="TSLA">TSLA (Tesla)</option>
+      </optgroup>
+      <optgroup label="Forex">
+        <option value="EURUSD">EUR/USD</option>
+        <option value="GBPUSD">GBP/USD</option>
+        <option value="USDCAD">USD/CAD</option>
+      </optgroup>
+      <optgroup label="Cripto">
+        <option value="BTCUSD">BTC/USD</option>
+        <option value="ETHUSD">ETH/USD</option>
+        <option value="USDTUSD">USDT/USD</option>
+      </optgroup>
+    </select>
+    <button id="addBtn">Adicionar ao Gráfico</button>
+    <button id="clearBtn">Limpar</button>
+  </div>
+
+  <div id="activeSymbols"
+       class="active-symbols"></div>
+
+  <div class="chart-container">
+    <canvas id="marketChart"></canvas>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

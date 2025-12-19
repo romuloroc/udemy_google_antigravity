@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  app:
+    # Imagem da aplicação em produção
+    # Para produção REAL, o ideal é usar uma imagem publicada no Docker Hub
+    # image: SEU_USUARIO_DOCKER/udemy_google_antigravity:latest
+    # Se você quiser buildar direto no servidor de produção, pode manter o build:
+    image: romuloroc/udemy_google_antigravity:latest
+    build: .
+    container_name: antigravity_app
+    ports:
+      - "${APP_PORT:-8000}:${APP_PORT:-8000}"
+    environment:
+      - CF_ACCOUNT_ID=${CF_ACCOUNT_ID}
+      - CF_D1_DB_ID=${CF_D1_DB_ID}
+      - CF_D1_TOKEN=${CF_D1_TOKEN}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+      - FMP_API_KEY=${FMP_API_KEY}
+      - APP_ENV=${APP_ENV:-prod}
+      - APP_PORT=${APP_PORT:-8000}
+      - APP_ADMIN_MAIL=${APP_ADMIN_MAIL}
+      - APP_ADMIN_PASS=${APP_ADMIN_PASS}
+    depends_on:
+      - redis
+    networks:
+      - app_network
+    restart: always
+
+  redis:
+    image: redis:latest
+    container_name: antigravity_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - app_network
+    restart: always  
+
+networks:
+  app_network:
+    driver: bridge

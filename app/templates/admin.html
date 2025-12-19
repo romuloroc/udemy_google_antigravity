@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+<div class="admin-panel">
+  <h2>Painel Administrativo</h2>
+
+  <section>
+    <h3>Usuários Pendentes</h3>
+    {% if pending_users %}
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Email</th>
+          <th>Data</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in pending_users %}
+        <tr>
+          <td>{{ u.id }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.created_at }}</td>
+          <td>
+            <form action="/admin/approve/{{ u.id }}"
+                  method="POST"
+                  style="display:inline;">
+              <button type="submit"
+                      class="btn-approve">Aprovar</button>
+            </form>
+            <form action="/admin/reject/{{ u.id }}"
+                  method="POST"
+                  style="display:inline;">
+              <button type="submit"
+                      class="btn-reject">Rejeitar</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>Nenhum usuário pendente.</p>
+    {% endif %}
+  </section>
+
+  <hr>
+
+  <section>
+    <h3>Todos os Usuários</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Email</th>
+          <th>Admin</th>
+          <th>Aprovado</th>
+          <th>Data</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in all_users %}
+        <tr>
+          <td>{{ u.id }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ 'Sim' if u.is_admin else 'Não' }}</td>
+          <td>{{ 'Sim' if u.is_approved else 'Não' }}</td>
+          <td>{{ u.created_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}
